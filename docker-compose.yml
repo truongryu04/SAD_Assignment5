@@ -1,0 +1,108 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sad-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=123456
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  customer-service:
+    build:
+      context: .
+      dockerfile: customer-service/Dockerfile
+    container_name: customer-service
+    ports:
+      - "8001:8001"
+    environment:
+      - DJANGO_SETTINGS_MODULE=customer_service.settings
+    depends_on:
+      - mysql
+
+  book-service:
+    build:
+      context: .
+      dockerfile: book-service/Dockerfile
+    container_name: book-service
+    ports:
+      - "8002:8002"
+    environment:
+      - DJANGO_SETTINGS_MODULE=book_service.settings
+    depends_on:
+      - mysql
+
+  cart-service:
+    build:
+      context: .
+      dockerfile: cart-service/Dockerfile
+    container_name: cart-service
+    ports:
+      - "8003:8003"
+    environment:
+      - DJANGO_SETTINGS_MODULE=cart_service.settings
+    depends_on:
+      - mysql
+
+  order-service:
+    build:
+      context: .
+      dockerfile: order-service/Dockerfile
+    container_name: order-service
+    ports:
+      - "8004:8004"
+    environment:
+      - DJANGO_SETTINGS_MODULE=order_service.settings
+
+  pay-service:
+    build:
+      context: .
+      dockerfile: pay-service/Dockerfile
+    container_name: pay-service
+    ports:
+      - "8005:8005"
+    environment:
+      - DJANGO_SETTINGS_MODULE=pay_service.settings
+
+  ship-service:
+    build:
+      context: .
+      dockerfile: ship-service/Dockerfile
+    container_name: ship-service
+    ports:
+      - "8006:8006"
+    environment:
+      - DJANGO_SETTINGS_MODULE=ship_service.settings
+
+  comment-rate-service:
+    build:
+      context: .
+      dockerfile: comment-rate-service/Dockerfile
+    container_name: comment-rate-service
+    ports:
+      - "8007:8007"
+    environment:
+      - DJANGO_SETTINGS_MODULE=comment_rate_service.settings
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SETTINGS_MODULE=api_gateway.settings
+      - CUSTOMER_SERVICE_URL=http://customer-service:8001
+      - BOOK_SERVICE_URL=http://book-service:8002
+      - CART_SERVICE_URL=http://cart-service:8003
+    depends_on:
+      - customer-service
+      - book-service
+      - cart-service
+      - order-service
+      - pay-service
+      - ship-service
+      - comment-rate-service
+
+volumes:
+  mysql-data:
