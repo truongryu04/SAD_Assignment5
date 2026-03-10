@@ -12,6 +12,8 @@ COPY book-service/ /app/
 RUN python -m pip install --isolated --no-cache-dir \
     "Django==5.2.11" \
     djangorestframework \
+    drf-spectacular \
+    cryptography \
     PyMySQL
 
 EXPOSE 8002

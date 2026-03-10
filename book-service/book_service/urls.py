@@ -16,12 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from app.views import BookListCreate, BookDetail, RatingCreate
 
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/schema/", SpectacularAPIView.as_view(), name="schema"),
+    path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
     path("books/", BookListCreate.as_view()),
     path("books/<int:pk>/", BookDetail.as_view()),
     path("books/<int:book_id>/ratings/", RatingCreate.as_view()),

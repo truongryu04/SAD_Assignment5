@@ -11,7 +11,8 @@ COPY pay-service/ /app/
 
 RUN python -m pip install --isolated --no-cache-dir \
     "Django==5.2.12" \
-    djangorestframework
+    djangorestframework \
+    drf-spectacular
 
 EXPOSE 8005
 

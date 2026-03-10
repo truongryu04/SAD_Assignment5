@@ -12,6 +12,7 @@ COPY order-service/ /app/
 RUN python -m pip install --isolated --no-cache-dir \
     "Django==5.2.12" \
     djangorestframework \
+    drf-spectacular \
     requests
 
 EXPOSE 8004
