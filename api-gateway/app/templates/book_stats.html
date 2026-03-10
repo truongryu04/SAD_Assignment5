@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card"
+    style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+    <div>
+        <h1>Thống kê sách</h1>
+        <p>Xem sách bán chạy, bán chậm và doanh thu theo sách.</p>
+    </div>
+    <div>
+        <a href="{% url 'manage_books' %}" class="btn secondary" style="text-decoration: none;">Quay lại quản lý
+            sách</a>
+    </div>
+</section>
+
+<section class="card" style="overflow-x: auto;">
+    <h2 style="margin-bottom: 8px;">Bảng thống kê theo sách</h2>
+    {% if stats %}
+    <div style="width: 100%; overflow-x: auto;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tiêu đề</th>
+                    <th>Tổng số lượng bán</th>
+                    <th>Số đơn hàng</th>
+                    <th>Doanh thu (sau khuyến mãi)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in stats %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ row.title }}</td>
+                    <td>{{ row.total_quantity }}</td>
+                    <td>{{ row.order_count }}</td>
+                    <td>{{ row.total_revenue }} đ</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>Chưa có dữ liệu thống kê (chưa có đơn hàng hoàn tất).</p>
+    {% endif %}
+</section>
+{% endblock %}

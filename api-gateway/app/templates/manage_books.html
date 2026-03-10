@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card"
+  style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+  <div>
+    <h1>Quản lý sách</h1>
+    <p>Xem và chỉnh sửa danh sách sách dưới dạng bảng.</p>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <a href="{% url 'create_book' %}" class="btn" style="text-decoration: none;">+ Thêm sách</a>
+    <a href="{% url 'book_stats' %}" class="btn secondary" style="text-decoration: none;">Thống kê sách</a>
+  </div>
+</section>
+
+<section class="card" style="overflow-x: auto;">
+  <h2 style="margin-bottom: 8px;">Danh sách sách hiện có</h2>
+  {% if books %}
+  <div style="width: 100%; overflow-x: auto;">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tiêu đề</th>
+          <th>Tác giả</th>
+          <th>Giá</th>
+          <th>Kho</th>
+          <th>Khuyến mãi (%)</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for book in books %}
+        <tr>
+          <form method="post" action="{% url 'manage_books' %}">
+            {% csrf_token %}
+            <input type="hidden" name="book_id" value="{{ book.id }}" />
+            <td>#{{ book.id }}</td>
+            <td>
+              <input name="title" value="{{ book.title }}" />
+            </td>
+            <td>
+              <input name="author" value="{{ book.author }}" />
+            </td>
+            <td>
+              <input type="number" step="0.01" min="0" name="price" value="{{ book.price }}" />
+            </td>
+            <td>
+              <input type="number" min="0" name="stock" value="{{ book.stock }}" />
+            </td>
+            <td>
+              <input type="number" step="0.01" min="0" max="100" name="promotion_percent"
+                value="{{ book.promotion_percent }}" />
+            </td>
+            <td>
+              <button class="btn secondary" type="submit" name="action" value="update">Lưu</button>
+              <button class="btn" type="submit" name="action" value="delete"
+                onclick="return confirm('Bạn có chắc muốn xoá sách này?');" style="margin-left: 6px;">Xoá</button>
+            </td>
+          </form>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>Chưa có sách nào trong hệ thống.</p>
+  {% endif %}
+</section>
+{% endblock %}

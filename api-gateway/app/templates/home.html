@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-center">
+  <section class="card" style="text-align: center;">
+    <h1>Welcome to BookVerse</h1>
+    <p style="margin-top: 10px;">
+      Dang nhap de bat dau mua sach, dat don va quan ly catalog tren nen tang xanh mat.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2 style="text-align: center;">Dang nhap</h2>
+    <p style="margin-top: 8px; text-align: center;">Nhap tai khoan de them sach vao gio, tao don hang va danh gia sach.
+    </p>
+    <form method="post" action="{% url 'login' %}" style="margin-top: 18px;">
+      {% csrf_token %}
+      <div>
+        <label for="login_email">Email</label>
+        <input id="login_email" name="email" type="email" required />
+      </div>
+      <div>
+        <label for="login_password">Password</label>
+        <input id="login_password" name="password" type="password" required />
+      </div>
+      <button class="btn secondary" type="submit" style="width: 100%; margin-top: 6px;">Dang nhap</button>
+    </form>
+
+    <div
+      style="margin-top: 18px; font-size: 0.92rem; color: #55786a; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;">
+      <span>Chua co tai khoan?</span>
+      <a href="{% url 'register_customer' %}" class="btn"
+        style="padding: 8px 20px; text-decoration: none; font-size: 0.9rem;">
+        Dang ky ngay
+      </a>
+    </div>
+
+    <a href="{% url 'list_books' %}"
+      style="display: inline-block; margin-top: 16px; color: #0c5138; text-decoration: none; font-weight: 600; text-align: center; width: 100%;">
+      Xem danh sach sach khong can dang nhap
+    </a>
+  </section>
+</div>
+{% endblock %}

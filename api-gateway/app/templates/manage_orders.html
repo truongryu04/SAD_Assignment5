@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="card"
+    style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+    <div>
+        <h1>Quản lý đơn hàng</h1>
+        <p>Xem danh sách đơn hàng và cập nhật trạng thái xử lý.</p>
+    </div>
+</section>
+
+<section class="card" style="overflow-x: auto;">
+    <h2 style="margin-bottom: 8px;">Danh sách đơn hàng</h2>
+    {% if orders %}
+    <div style="width: 100%; overflow-x: auto;">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Khách hàng</th>
+                    <th>Tổng tiền</th>
+                    <th>Thanh toán</th>
+                    <th>Vận chuyển</th>
+                    <th>Trạng thái hiện tại</th>
+                    <th>Ngày tạo</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>{{ order.customer_id }}</td>
+                    <td>{{ order.total_amount }} đ</td>
+                    <td>{{ order.payment_status }}</td>
+                    <td>{{ order.shipping_status }}</td>
+                    <td>{{ order.status }}</td>
+                    <td>{{ order.created_at }}</td>
+                    <td>
+                        <form method="post" action="{% url 'manage_orders' %}"
+                            style="display: flex; gap: 6px; align-items: center;">
+                            {% csrf_token %}
+                            <input type="hidden" name="order_id" value="{{ order.id }}" />
+                            <select name="status">
+                                <option value="created">created</option>
+                                <option value="processing">processing</option>
+                                <option value="completed">completed</option>
+                                <option value="failed">failed</option>
+                            </select>
+                            <button class="btn secondary" type="submit">Lưu</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p>Chưa có đơn hàng nào trong hệ thống.</p>
+    {% endif %}
+</section>
+{% endblock %}

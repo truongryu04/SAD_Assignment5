@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="page-center">
+    <section class="card" style="text-align: center;">
+        <h1>Tao tai khoan moi</h1>
+        <p style="margin-top: 10px;">
+            Su dung role <strong>customer</strong> de trai nghiem flow mua sam, hoac <strong>staff</strong> de demo quan
+            ly catalog.
+        </p>
+    </section>
+
+    <section class="card">
+        <h2 style="text-align: center;">Dang ky tai khoan</h2>
+        <form method="post" action="{% url 'register_customer' %}" style="margin-top: 18px;">
+            {% csrf_token %}
+            <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" required />
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required />
+            </div>
+            <div>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" required />
+            </div>
+            <div>
+                <label for="role">Role</label>
+                <select id="role" name="role">
+                    <option value="customer" selected>customer</option>
+                    <option value="staff">staff</option>
+                </select>
+            </div>
+            <button class="btn" type="submit" style="width: 100%; margin-top: 6px;">Dang ky</button>
+        </form>
+
+        <div style="margin-top: 18px; font-size: 0.92rem; color: #55786a; text-align: center;">
+            Da co tai khoan?
+            <a href="{% url 'home' %}"
+                style="color: #2bb38a; font-weight: 600; text-decoration: none; margin-left: 4px;">Quay lai trang dang
+                nhap</a>
+        </div>
+    </section>
+</div>
+{% endblock %}
